@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Des ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #f7f3ff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+        }
+
+        #main-gif {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #4a2a77;
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #5e35b1;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #5e35b1;
+            position: absolute; /* Needed for the jumping effect */
+        }
+
+        .quote {
+            margin-top: 40px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .bubble {
+            position: fixed;
+            background: white;
+            border: 2px solid #5e35b1;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: none;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img id="main-gif" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJueGZ3bm5qZzR3eXF4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3ov9jS670gYMOnmS76/giphy.gif" alt="cute bear">
+        
+        <h1 id="question">Des, will you be my Valentine?</h1>
+
+        <div class="btn-group">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="quote">
+            🧸 🍟<br>
+            "I love you just the way I love my fries"<br>
+            <strong>From Samosa 🥰🥰</strong>
+        </div>
+    </div>
+
+    <div id="b1" class="bubble">Nooooo 😭</div>
+    <div id="b2" class="bubble">Choose wisely!</div>
+
+    <audio id="audio">
+        <source src="https://www.myinstants.com/media/sounds/from-eden-clip.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainGif = document.getElementById('main-gif');
+        const question = document.getElementById('question');
+        const audio = document.getElementById('audio');
+        const b1 = document.getElementById('b1');
+        const b2 = document.getElementById('b2');
+
+        // Initial Position for No button
+        noBtn.style.left = 'calc(50% + 20px)'; 
+
+        // NO BUTTON BEHAVIOR
+        noBtn.addEventListener('mouseover', moveNo);
+        noBtn.addEventListener('touchstart', moveNo);
+
+        function moveNo() {
+            // Change GIF to crying/sad
+            mainGif.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGdyZGR4ZzRndHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/OPU6wUKARAOztu6S24/giphy.gif";
+            
+            // Move button to random spot
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Show "Noooo" and "Choose wisely"
+            b1.style.display = 'block';
+            b1.style.left = (x - 50) + 'px';
+            b1.style.top = (y - 40) + 'px';
+
+            b2.style.display = 'block';
+            b2.style.left = (x + 60) + 'px';
+            b2.style.top = (y + 40) + 'px';
+
+            setTimeout(() => {
+                b1.style.display = 'none';
+                b2.style.display = 'none';
+            }, 800);
+        }
+
+        // YES BUTTON BEHAVIOR
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! Happy Valentine's Day! ❤️";
+            // Success GIF
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3NueHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif";
+            
+            noBtn.style.display = 'none';
+            audio.play();
+
+            // Heart Confetti
+            var end = Date.now() + (10 * 1000);
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0000', '#5e35b1']
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0000', '#5e35b1']
+                });
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        });
+    </script>
+</body>
+</html>
